@@ -8,12 +8,12 @@
 <title>About — Abdulelah Alhajj</title>
 <meta name="description" content="I&#x27;m Abdulelah, an AI engineering student in my final year. My graduation project is AISER, an AI safety and emergency robot.">
 <link rel="preload" href="/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/inter-500.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/inter-600.woff" as="font" type="font/woff" crossorigin>
-<style>@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url(/inter-300.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/inter-400.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/inter-500.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/inter-600.woff) format("woff")}
+<style>@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:optional;src:url(/inter-300.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:optional;src:url(/inter-400.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:optional;src:url(/inter-500.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:optional;src:url(/inter-600.woff) format("woff")}
 :root{--bg:#EBEBEB;--frame:#FFFFFF;--frameb:#E6E6E6;--card:#F7F7F7;--line:#E2E2E4;--ink:#1B1B1D;--muted:#767679;--act:#E9E9EC;--glass:rgba(255,255,255,.6);--g1:#DCE6FF;--g2:#FFE3D6;--g3:#D8F1E4;--g4:#EDE0FA;--g5:#FFF1C9;--g6:#D6EEF2;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111111;--frame:#171717;--frameb:#242424;--card:#1A1A1A;--line:#252525;--ink:#EDEDEF;--muted:#8E8E93;--act:#2B2B2E;--glass:rgba(36,36,38,.55);--g1:#1B2748;--g2:#41261C;--g3:#17382A;--g4:#33224A;--g5:#40361A;--g6:#173840;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#111111;--frame:#171717;--frameb:#242424;--card:#1A1A1A;--line:#252525;--ink:#EDEDEF;--muted:#8E8E93;--act:#2B2B2E;--glass:rgba(36,36,38,.55);--g1:#1B2748;--g2:#41261C;--g3:#17382A;--g4:#33224A;--g5:#40361A;--g6:#173840;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 a,button{color:inherit;font:inherit;touch-action:manipulation}
@@ -43,7 +43,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .sc .more{overflow:hidden;height:calc(var(--mh) * (1 - var(--hp,0)));opacity:clamp(0,1 - var(--hp,0) * 1.7,1)}
 .sc .theme{opacity:clamp(0,1 - var(--hp,0) * 2.5,1)}.compact .theme{pointer-events:none}
 .sc .cacts{opacity:clamp(0,(var(--hp,0) - .35) * 2.5,1)}.compact .cacts{pointer-events:auto}
-.main{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none}
+.main{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;scrollbar-width:none}
 .main::-webkit-scrollbar{display:none}
 .pane{padding:24px 16px 100px}
 .pane.gal{padding-top:16px}
@@ -120,12 +120,12 @@ a.item{color:inherit;-webkit-tap-highlight-color:transparent}a.item:active{opaci
 .tiles{display:block;columns:2;column-gap:8px}.tile{margin-bottom:8px;break-inside:avoid}
 }
 
-.pane.enter>*{animation:paneIn .55s cubic-bezier(.22,1,.36,1) backwards}
-.pane.enter>*:nth-child(2){animation-delay:.07s}.pane.enter>*:nth-child(3){animation-delay:.14s}.pane.enter>*:nth-child(4){animation-delay:.21s}.pane.enter>*:nth-child(5){animation-delay:.28s}.pane.enter>*:nth-child(6){animation-delay:.35s}.pane.enter>*:nth-child(n+7){animation-delay:.42s}
-.pane.enter .tile,.pane.enter .ph{animation:tileIn .58s cubic-bezier(.22,1,.36,1) backwards}
-.pane.enter .tile:nth-child(2),.pane.enter .ph:nth-child(2){animation-delay:.07s}.pane.enter .tile:nth-child(3),.pane.enter .ph:nth-child(3){animation-delay:.14s}.pane.enter .tile:nth-child(4),.pane.enter .ph:nth-child(4){animation-delay:.21s}.pane.enter .tile:nth-child(5),.pane.enter .ph:nth-child(5){animation-delay:.28s}.pane.enter .tile:nth-child(n+6),.pane.enter .ph:nth-child(n+6){animation-delay:.42s}
+.pane.enter>*{animation:paneIn .5s cubic-bezier(.22,1,.36,1) backwards}
+.pane.enter>*:nth-child(2){animation-delay:.045s}.pane.enter>*:nth-child(3){animation-delay:.09s}.pane.enter>*:nth-child(4){animation-delay:.135s}.pane.enter>*:nth-child(5){animation-delay:.18s}.pane.enter>*:nth-child(6){animation-delay:.225s}.pane.enter>*:nth-child(n+7){animation-delay:.27s}
+.pane.enter .tile,.pane.enter .ph{animation:tileIn .52s cubic-bezier(.22,1,.36,1) backwards}
+.pane.enter .tile:nth-child(2),.pane.enter .ph:nth-child(2){animation-delay:.045s}.pane.enter .tile:nth-child(3),.pane.enter .ph:nth-child(3){animation-delay:.09s}.pane.enter .tile:nth-child(4),.pane.enter .ph:nth-child(4){animation-delay:.135s}.pane.enter .tile:nth-child(5),.pane.enter .ph:nth-child(5){animation-delay:.18s}.pane.enter .tile:nth-child(n+6),.pane.enter .ph:nth-child(n+6){animation-delay:.27s}
 @keyframes paneIn{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px)}55%{opacity:1}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.pane.leave{animation:paneOut .18s ease-in both}
+.pane.leave{animation:paneOut .15s ease-in both}
 @keyframes paneOut{to{opacity:0;transform:translateY(-10px) scale(.99);filter:blur(4px)}}
 @keyframes tileIn{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(6px) brightness(.72)}55%{opacity:1}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0) brightness(1)}}
 .tile,.ph{will-change:transform,opacity,filter}
@@ -144,8 +144,8 @@ a.item{color:inherit;-webkit-tap-highlight-color:transparent}a.item:active{opaci
 @keyframes skIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sk-i{transition:none}.sk.in .sk-i{animation:none}.sk-js:not(.in) .sk-i{opacity:1}}
 </style>
-<style>html.wait #main{visibility:hidden}html.boot body{visibility:hidden}@keyframes bootIn{from{opacity:0}to{opacity:1}}</style>
-<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)"><link rel="icon" href="/favicon.ico?v=5" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=5"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5"><link rel="canonical" href="https://atalhadev.vercel.app/about"><meta property="og:type" content="website"><meta property="og:site_name" content="Abdulelah Alhajj"><meta property="og:title" content="About — Abdulelah Alhajj"><meta property="og:description" content="I&#x27;m Abdulelah, an AI engineering student in my final year. My graduation project is AISER, an AI safety and emergency robot."><meta property="og:url" content="https://atalhadev.vercel.app/about"><meta property="og:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abdulelah Alhajj — AI Engineer &amp; Digital Product Builder"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="About — Abdulelah Alhajj"><meta name="twitter:description" content="I&#x27;m Abdulelah, an AI engineering student in my final year. My graduation project is AISER, an AI safety and emergency robot."><meta name="twitter:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdulelah Alhajj", "jobTitle": "AI Engineer & Digital Product Builder", "url": "https://atalhadev.vercel.app/", "image": "https://atalhadev.vercel.app/og-image.jpg?v=4", "sameAs": ["https://www.instagram.com/awqosn", "https://x.com/awqosn"]}</script></head>
+<style>html.wait #main{visibility:hidden}html.boot body{visibility:visible}html.boot *{transition:none!important}@keyframes bootIn{from{opacity:0}to{opacity:1}}</style>
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)"><link rel="icon" href="/icon-rounded.ico?v=6" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/icon-rounded.png?v=6"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-rounded.png?v=6"><link rel="canonical" href="https://atalhadev.vercel.app/about"><meta property="og:type" content="website"><meta property="og:site_name" content="Abdulelah Alhajj"><meta property="og:title" content="About — Abdulelah Alhajj"><meta property="og:description" content="I&#x27;m Abdulelah, an AI engineering student in my final year. My graduation project is AISER, an AI safety and emergency robot."><meta property="og:url" content="https://atalhadev.vercel.app/about"><meta property="og:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abdulelah Alhajj — AI Engineer &amp; Digital Product Builder"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="About — Abdulelah Alhajj"><meta name="twitter:description" content="I&#x27;m Abdulelah, an AI engineering student in my final year. My graduation project is AISER, an AI safety and emergency robot."><meta name="twitter:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdulelah Alhajj", "jobTitle": "AI Engineer & Digital Product Builder", "url": "https://atalhadev.vercel.app/", "image": "https://atalhadev.vercel.app/og-image.jpg?v=4", "sameAs": ["https://www.instagram.com/awqosn", "https://x.com/awqosn"]}</script></head>
 <body>
 <div class="dock"><nav aria-label="Sections"><span class="ind" aria-hidden="true"></span>
 <button data-go="work" aria-label="Work"><svg><use href="#grid"/></svg></button>
@@ -306,7 +306,7 @@ function show(id){if(TITLES[id])document.title=TITLES[id];
     var old=document.getElementById(curPane);
     moveTo(ids.indexOf(id),false);
     old.classList.remove("enter");old.classList.add("leave");
-    clearTimeout(swapT);swapT=setTimeout(function(){old.classList.remove("leave");doShow(id)},180);
+    clearTimeout(swapT);swapT=setTimeout(function(){old.classList.remove("leave");doShow(id)},150);
     return;
   }
   doShow(id);
@@ -317,6 +317,7 @@ function doShow(id){curPane=id;
   moveTo(ids.indexOf(id),cx===null);
   resetScroll();
   var pane=document.getElementById(id);
+  if(!window.__booted){window.__booted=1;requestAnimationFrame(reveal);return}
   pane.classList.remove("enter");void pane.offsetWidth;pane.classList.add("enter");
   requestAnimationFrame(reveal);
   setTimeout(function(){pane.classList.remove("enter");reveal()},900);
