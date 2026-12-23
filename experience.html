@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(!t){try{t=sessionStorage.getItem("theme")}catch(e){}}if(!t){var m=/(?:^|;)theme=(light|dark)/.exec(window.name||"");if(m)t=m[1]}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})();</script>
-<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500)</script>
+<script>document.documentElement.classList.add("boot","bootpop");setTimeout(function(){document.documentElement.classList.remove("bootpop")},900);setTimeout(function(){document.documentElement.classList.remove("boot")},2500)</script>
 <title>Experience — Abdulelah Alhajj</title>
 <meta name="description" content="AI engineering studies and hands-on work in a family business, from idea to a system that runs.">
 <link rel="preload" href="/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/inter-500.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/inter-600.woff" as="font" type="font/woff" crossorigin>
@@ -138,6 +138,28 @@ a.item{color:inherit;-webkit-tap-highlight-color:transparent}a.item:active{opaci
 .feat h3::after{width:54px;height:2px;margin-top:13px;background:linear-gradient(90deg,#F4CD7E,rgba(244,205,126,0))}
 .feat p{color:rgba(255,255,255,.84);font-size:14.5px;text-shadow:none}
 
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+html.boot .main{overflow:hidden}
+html.boot .head{overflow:hidden;contain:layout paint}
+html.boot .inner{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html.bootpop .pane:not([hidden])>*:not(.tiles):not(.away),
+html.bootpop .pane:not([hidden]) .tiles>*,
+html.bootpop .pane:not([hidden]) .away>*,
+html.bootpop[data-sec="work"] #work>*:not(.tiles):not(.away),
+html.bootpop[data-sec="work"] #work .tiles>*,
+html.bootpop[data-sec="about"] #about>*:not(.tiles):not(.away),
+html.bootpop[data-sec="about"] #about .away>*,
+html.bootpop[data-sec="experience"] #experience>*:not(.tiles):not(.away),
+html.bootpop[data-sec="built"] #built>*:not(.tiles):not(.away),
+html.bootpop[data-sec="contact"] #contact>*:not(.tiles):not(.away){animation:riseIn .42s cubic-bezier(.22,1,.36,1) backwards}
+html.bootpop .pane:not([hidden])>*:nth-child(2),html.bootpop .pane:not([hidden]) .tiles>*:nth-child(2),html.bootpop .pane:not([hidden]) .away>*:nth-child(2){animation-delay:.026s}
+html.bootpop .pane:not([hidden])>*:nth-child(3),html.bootpop .pane:not([hidden]) .tiles>*:nth-child(3),html.bootpop .pane:not([hidden]) .away>*:nth-child(3){animation-delay:.052s}
+html.bootpop .pane:not([hidden])>*:nth-child(4),html.bootpop .pane:not([hidden]) .tiles>*:nth-child(4),html.bootpop .pane:not([hidden]) .away>*:nth-child(4){animation-delay:.078s}
+html.bootpop .pane:not([hidden])>*:nth-child(5),html.bootpop .pane:not([hidden]) .tiles>*:nth-child(5),html.bootpop .pane:not([hidden]) .away>*:nth-child(5){animation-delay:.104s}
+html.bootpop .pane:not([hidden])>*:nth-child(n+6),html.bootpop .pane:not([hidden]) .tiles>*:nth-child(n+6),html.bootpop .pane:not([hidden]) .away>*:nth-child(n+6){animation-delay:.13s}
+html.bootpop .tile,html.bootpop .ph{transition:opacity .2s linear,transform .2s linear}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>
@@ -154,7 +176,7 @@ a.item{color:inherit;-webkit-tap-highlight-color:transparent}a.item:active{opaci
 @media (prefers-reduced-motion:reduce){.sk-i{transition:none}.sk.in .sk-i{animation:none}.sk-js:not(.in) .sk-i{opacity:1}}
 </style>
 <style>html.wait #main{visibility:hidden}html.boot body{visibility:visible}html.boot *{transition:none!important}@keyframes bootIn{from{opacity:0}to{opacity:1}}</style>
-<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)"><link rel="icon" href="/icon-rounded.ico?v=6" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/icon-rounded.png?v=6"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-rounded.png?v=6"><link rel="canonical" href="https://atalhadev.vercel.app/experience"><meta property="og:type" content="website"><meta property="og:site_name" content="Abdulelah Alhajj"><meta property="og:title" content="Experience — Abdulelah Alhajj"><meta property="og:description" content="AI engineering studies and hands-on work in a family business, from idea to a system that runs."><meta property="og:url" content="https://atalhadev.vercel.app/experience"><meta property="og:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abdulelah Alhajj — AI Engineer &amp; Digital Product Builder"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Experience — Abdulelah Alhajj"><meta name="twitter:description" content="AI engineering studies and hands-on work in a family business, from idea to a system that runs."><meta name="twitter:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdulelah Alhajj", "jobTitle": "AI Engineer & Digital Product Builder", "url": "https://atalhadev.vercel.app/", "image": "https://atalhadev.vercel.app/og-image.jpg?v=4", "sameAs": ["https://www.instagram.com/awqosn", "https://x.com/awqosn"]}</script></head>
+<link rel="preload" href="/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/inter-600.woff" as="font" type="font/woff" crossorigin><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)"><link rel="icon" href="/icon-rounded.ico?v=6" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/icon-rounded.png?v=6"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-rounded.png?v=6"><link rel="canonical" href="https://atalhadev.vercel.app/experience"><meta property="og:type" content="website"><meta property="og:site_name" content="Abdulelah Alhajj"><meta property="og:title" content="Experience — Abdulelah Alhajj"><meta property="og:description" content="AI engineering studies and hands-on work in a family business, from idea to a system that runs."><meta property="og:url" content="https://atalhadev.vercel.app/experience"><meta property="og:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abdulelah Alhajj — AI Engineer &amp; Digital Product Builder"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Experience — Abdulelah Alhajj"><meta name="twitter:description" content="AI engineering studies and hands-on work in a family business, from idea to a system that runs."><meta name="twitter:image" content="https://atalhadev.vercel.app/og-image.jpg?v=4"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdulelah Alhajj", "jobTitle": "AI Engineer & Digital Product Builder", "url": "https://atalhadev.vercel.app/", "image": "https://atalhadev.vercel.app/og-image.jpg?v=4", "sameAs": ["https://www.instagram.com/awqosn", "https://x.com/awqosn"]}</script></head>
 <body>
 <div class="dock"><nav aria-label="Sections"><span class="ind" aria-hidden="true"></span>
 <button data-go="work" aria-label="Work"><svg><use href="#grid"/></svg></button>
@@ -308,7 +330,7 @@ function prepReveal(pane){
   });
 }
 function reveal(){
-  if(trans)return;
+  if(trans||root.classList.contains("bootpop"))return;
   var pane=document.querySelector(".pane:not([hidden])");
   if(!pane)return;
   if(revPane!==pane||!revCache.length)prepReveal(pane);
@@ -378,7 +400,7 @@ function show(id){
     window.__booted=1;curPane=id;
     ids.forEach(function(i){document.getElementById(i).hidden=(i!==id)});
     setDock(id);moveTo(ids.indexOf(id),true);
-    requestAnimationFrame(function(){prepReveal(document.getElementById(id));reveal()});
+    setTimeout(function(){root.classList.remove("bootpop");prepReveal(document.getElementById(id));reveal()},620);
     return;
   }
   if(trans){var tid=trans.id;trans=null;commitShow(tid);if(id===tid)return}
