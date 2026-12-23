@@ -293,7 +293,7 @@ var rq=0;window.addEventListener("resize",function(){if(!rq)rq=requestAnimationF
 var PATHS={work:"/",about:"/about",experience:"/experience",built:"/built",contact:"/contact"};
 var TITLES={"work": "Abdulelah Alhajj — AI Engineer & Digital Product Builder", "about": "About — Abdulelah Alhajj", "experience": "Experience — Abdulelah Alhajj", "built": "Things I've built — Abdulelah Alhajj", "contact": "Get in touch — Abdulelah Alhajj"};
 function secNow(){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"").replace(/(.)\/+$/,"$1");for(var k in PATHS)if(PATHS[k]===p)return k;return "work"}
-var revCache=[],revPane=null,revRaf=0,revArmed=false; var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var revCache=[],revPane=null,revRaf=0,revArmed=false; var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches; var depthVel=0,lastDepthPos=null,depthRaf=0;
 function scrollPos(){return (typeof st!=="undefined"&&st&&st.on)?st.s:main.scrollTop}
 function prepReveal(pane){
   revPane=pane;revCache=[];
@@ -310,21 +310,24 @@ function reveal(){
   if(!pane)return;
   if(revPane!==pane||!revCache.length)prepReveal(pane);
   var vh=main.clientHeight||innerHeight,pos=scrollPos();
+  if(lastDepthPos!==null){var dd=pos-lastDepthPos;depthVel=depthVel*.65+Math.max(-70,Math.min(70,dd))*.35}
+  lastDepthPos=pos;
+  if(Math.abs(depthVel)>.4&&!depthRaf){depthRaf=requestAnimationFrame(function(){depthRaf=0;depthVel*=.82;reveal()})}
   for(var i=0;i<revCache.length;i++){
     var it=revCache[i],top=it.top-pos;
     if(top>vh+80||top+it.h<-80){continue}
     var enter=(vh-top)/(vh*.55),leave=(top+it.h)/(vh*.35);
     var p=Math.max(0,Math.min(1,Math.min(enter,leave))),e=p*p*(3-2*p);
     var rel=Math.max(-1,Math.min(1,(top+it.h/2-vh/2)/vh));
-    var key=(Math.round(e*50)/50).toFixed(2)+"/"+(Math.round(rel*40)/40).toFixed(2);
+    var key=(Math.round(e*50)/50).toFixed(2)+"/"+(Math.round(rel*40)/40).toFixed(2)+"/"+(Math.round(depthVel*2)/2).toFixed(1);
     if(key===it.last)continue;
     it.last=key;
     it.el.style.opacity="";it.el.style.filter="";
     if(it.fx&&!reducedMotion){
-      var tilt=(-rel*2.4).toFixed(2),sh=(1-Math.abs(rel));
+      var tilt=(-rel*4+Math.max(-5,Math.min(5,depthVel*.14))).toFixed(2),sh=(1-Math.abs(rel));
       it.el.style.transform="perspective(900px) rotateX("+tilt+"deg) scale("+(.985+.015*e).toFixed(4)+")";
       it.el.style.boxShadow="0 "+Math.round(10+14*sh)+"px "+Math.round(24+22*sh)+"px rgba(0,0,0,"+(0.10+0.10*sh).toFixed(2)+")";
-      if(it.img&&it.el.classList.contains("ph"))it.img.style.transform="translate3d(0,"+(-rel*12).toFixed(1)+"px,0) scale(1.09)";
+      if(it.img)it.img.style.transform=it.el.classList.contains("ph")?"translate3d(0,"+(-rel*18).toFixed(1)+"px,0) scale(1.12)":"translate3d(0,"+(-rel*8).toFixed(1)+"px,0) scale(1.05)";
     }else{
       it.el.style.transform=e>.999?"":"translate3d(0,0,0) scale("+(.985+.015*e).toFixed(4)+")";
       it.el.style.boxShadow="";
