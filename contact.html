@@ -271,8 +271,10 @@ document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e
 var navEl=document.querySelector(".dock nav"),ind=navEl.querySelector(".ind"),btns=[].slice.call(navEl.querySelectorAll("button")),icm={work:"grid",about:"user",experience:"case",built:"folder",contact:"inbox"};
 var cx=null,vx=0,tx=0,raf=0,last=0,curI=0,K=230,C=30;
 function xs(i){return btns[i].offsetLeft}
+var gs=1,gsv=0,gt=1;
 function paint(){
-  ind.style.transform="translateX("+cx+"px)";
+  var stretch=1+Math.min(.22,Math.abs(vx)/2600);
+  ind.style.transform="translateX("+cx+"px) scale("+(gs*stretch).toFixed(3)+","+gs.toFixed(3)+")";
   var pitch=xs(1)-xs(0)||44,near=0,best=1e9;
   btns.forEach(function(b,i){var d=Math.abs(cx-xs(i));b.style.setProperty("--p",Math.max(0,1-d/pitch).toFixed(3));if(d<best){best=d;near=i}});
   btns.forEach(function(b,i){var h="#"+icm[b.dataset.go]+(i===near?"-f":""),u=b.querySelector("use");if(u.getAttribute("href")!==h)u.setAttribute("href",h)});
@@ -289,6 +291,48 @@ function moveTo(i,instant){
   if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
 }
 var rq=0;window.addEventListener("resize",function(){if(!rq)rq=requestAnimationFrame(function(){rq=0;moveTo(curI,true)})});
+
+/* Apple-style drag: pill follows finger, grows, stretches, snaps with spring */
+(function(){
+  var down=false,moved=false,sx=0,scx=0,lx=0,lt=0,suppress=false,graf=0;
+  function growStep(){
+    gsv+=(260*(gt-gs)-26*gsv)*.016;gs+=gsv*.016;paint();
+    if(Math.abs(gt-gs)>.002||Math.abs(gsv)>.02)graf=requestAnimationFrame(growStep);
+    else{gs=gt;gsv=0;paint();graf=0}
+  }
+  function grow(t){gt=t;if(!graf)graf=requestAnimationFrame(growStep)}
+  navEl.style.touchAction="none";
+  navEl.addEventListener("pointerdown",function(e){
+    down=true;moved=false;sx=lx=e.clientX;scx=cx===null?xs(curI):cx;lt=performance.now();vx=0;
+    try{navEl.setPointerCapture(e.pointerId)}catch(err){}
+    grow(1.3);
+  });
+  navEl.addEventListener("pointermove",function(e){
+    if(!down)return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>4)moved=true;
+    if(!moved)return;
+    var lo=xs(0),hi=xs(btns.length-1),nx=scx+dx;
+    if(nx<lo)nx=lo+(nx-lo)*.35; if(nx>hi)nx=hi+(nx-hi)*.35;
+    var now=performance.now(),dt=Math.max(1,now-lt);
+    vx=vx*.6+((nx-cx)/dt*1000)*.4;lt=now;cx=nx;paint();
+  });
+  function end(e){
+    if(!down)return;down=false;grow(1);
+    if(!moved)return;
+    suppress=true;setTimeout(function(){suppress=false},350);
+    var pitch=xs(1)-xs(0)||44;
+    var near=Math.max(0,Math.min(btns.length-1,Math.round((cx-xs(0))/pitch)));
+    /* fling: strong velocity carries one more step */
+    if(Math.abs(vx)>650)near=Math.max(0,Math.min(btns.length-1,near+(vx>0?1:-1)));
+    var id=btns[near].dataset.go;
+    moveTo(near,false);
+    if(id!==secNow()){try{history.pushState({s:id},"",PATHS[id])}catch(err){location.hash=id}show(id)}
+  }
+  navEl.addEventListener("pointerup",end);
+  navEl.addEventListener("pointercancel",end);
+  navEl.addEventListener("click",function(e){if(suppress){e.stopPropagation();e.preventDefault()}},true);
+})();
 var PATHS={work:"/",about:"/about",experience:"/experience",built:"/built",contact:"/contact"};
 var TITLES={"work": "Abdulelah Alhajj — AI Engineer & Digital Product Builder", "about": "About — Abdulelah Alhajj", "experience": "Experience — Abdulelah Alhajj", "built": "Things I've built — Abdulelah Alhajj", "contact": "Get in touch — Abdulelah Alhajj"};
 function secNow(){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"").replace(/(.)\/+$/,"$1");for(var k in PATHS)if(PATHS[k]===p)return k;return "work"}
