@@ -12,7 +12,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(webp|woff)",
+      "source": "/(.*)\\.(webp|woff|png|jpg|css)",
       "headers": [
         {
           "key": "Cache-Control",
