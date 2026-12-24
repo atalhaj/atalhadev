@@ -324,9 +324,9 @@ function reveal(){
     it.last=key;
     it.el.style.opacity="";it.el.style.filter="";
     if(it.fx&&!reducedMotion){
-      var tilt=(-rel*4+Math.max(-5,Math.min(5,depthVel*.14))).toFixed(2),sh=(1-Math.abs(rel));
+      var tilt=(-rel*7+Math.max(-7,Math.min(7,depthVel*.2))).toFixed(2),sh=(1-Math.abs(rel));
       it.el.style.transform="perspective(900px) rotateX("+tilt+"deg) scale("+(.985+.015*e).toFixed(4)+")";
-      if(it.img)it.img.style.transform=it.el.classList.contains("ph")?"translate3d(0,"+(-rel*18).toFixed(1)+"px,0) scale(1.12)":"translate3d(0,"+(-rel*8).toFixed(1)+"px,0) scale(1.05)";
+      if(it.img)it.img.style.transform=it.el.classList.contains("ph")?"translate3d(0,"+(-rel*28).toFixed(1)+"px,0) scale(1.16)":"translate3d(0,"+(-rel*14).toFixed(1)+"px,0) scale(1.08)";
     }else{
       it.el.style.transform=e>.999?"":"translate3d(0,0,0) scale("+(.985+.015*e).toFixed(4)+")";
       if(it.img)it.img.style.transform="";
