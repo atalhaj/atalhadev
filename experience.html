@@ -432,9 +432,7 @@ function metrics(){
   st.R=Math.max(0,inner.scrollHeight-main.clientHeight);st.hMax=Math.min(st.D,st.R);
 }
 function render(){
-  var dh=st.h-st.hd;
-  if(reducedMotion||Math.abs(dh)<.15)st.hd=st.h;
-  else{st.hd+=Math.max(-26,Math.min(26,dh))*.14;sched()}
+  st.hd=st.h;
   var hh=(st.hx-st.hd).toFixed(2);
   if(hh!==st.ch){st.ch=hh;head.style.height=hh+"px"}
   var p=st.D?st.hd/st.D:0,k=p.toFixed(2);
@@ -450,14 +448,14 @@ function apply(d){
   var f=st.drag?.5:0,t;
   if(st.o>0&&d>0){t=Math.min(d,st.o);st.o-=t;d-=t}else if(st.o<0&&d<0){t=Math.min(-d,-st.o);st.o+=t;d+=t}
   if(d>0){
-    var dh=Math.min(d*.45,st.hMax-st.h);st.h+=dh;
+    var dh=Math.min(d,st.hMax-st.h);st.h+=dh;
     var ds=Math.min(d-dh,Math.max(0,st.R-st.h-st.s));st.s+=ds;
     var left=d-dh-ds;
     if(left>0){t=Math.min(left,st.hMax-st.h);st.h+=t;left-=t}
     if(left>0)st.o=Math.max(-170,st.o-left*f/(1+Math.abs(st.o)/230));
   }else if(d<0){
     d=-d;
-    var dh2=Math.min(d*.45,st.h);st.h-=dh2;
+    var dh2=Math.min(d,st.h);st.h-=dh2;
     var ds2=Math.min(d-dh2,st.s);st.s-=ds2;
     var left2=d-dh2-ds2;
     if(left2>0){t=Math.min(left2,st.h);st.h-=t;left2-=t}
