@@ -422,7 +422,15 @@ var head=document.querySelector(".head"),more=document.querySelector(".more"),in
 var st={on:false,loading:false,ch:"",cp:"",ct:"",cf:"",cq:"",co:-1,q:0,hx:0,h:0,hd:0,s:0,o:0,v:0,ov:0,D:0,R:0,hMax:0,drag:false,id:null,moved:false,hist:[],raf:0,last:0,c:false,swallow:false,y:0,y0:0};
 function metrics(force){
   var mw=innerWidth,mh=main.clientHeight;
-  if(!force&&st.hx&&st._mw===mw&&st._mh===mh&&frame.classList.contains("eng"))return;
+  if(st.hx&&st._mw===mw&&st._mh===mh&&frame.classList.contains("eng")){
+    if(!force)return;
+    inner.style.paddingBottom="";
+    var need2=main.clientHeight+st.D-inner.scrollHeight;
+    if(need2>0)inner.style.paddingBottom=Math.ceil(need2)+"px";
+    st.R=Math.max(0,inner.scrollHeight-main.clientHeight);st.hMax=Math.min(st.D,st.R);
+    st.h=Math.min(st.h,st.hMax);st.s=Math.min(st.s,Math.max(0,st.R-st.h));
+    return;
+  }
   st._mw=mw;st._mh=mh;
   revCache=[];
   frame.classList.remove("eng");head.style.height="";st.ch="";
