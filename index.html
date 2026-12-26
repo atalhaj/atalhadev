@@ -134,7 +134,7 @@ a.item{color:inherit;-webkit-tap-highlight-color:transparent}a.item:active{opaci
 .feat h3::after{background:linear-gradient(90deg,#5FA99B,rgba(95,169,155,0))}
 .feat p{color:rgba(232,240,237,.92)}
 .feat::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.theme .ti-sun{display:none}html[data-theme="light"] .theme .ti-sun{display:block}html[data-theme="light"] .theme .ti-moon{display:none}@media (prefers-color-scheme:light){html:not([data-theme]) .theme .ti-sun{display:block}html:not([data-theme]) .theme .ti-moon{display:none}}.tile.no-depth,.tile.no-depth img{transform:none!important;box-shadow:none}</style>
+.theme .ti-sun{display:none}html[data-theme="light"] .theme .ti-sun{display:block}html[data-theme="light"] .theme .ti-moon{display:none}@media (prefers-color-scheme:light){html:not([data-theme]) .theme .ti-sun{display:block}html:not([data-theme]) .theme .ti-moon{display:none}}.tile.no-depth,.tile.no-depth img{transform:none!important;box-shadow:none}.tile.no-depth img{opacity:0;transition:opacity .15s}.tile.no-depth.on img{opacity:1}</style>
 <style>
 .sk{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .sk .lead{margin-bottom:4px}
@@ -442,6 +442,7 @@ function metrics(force){
   st.R=Math.max(0,inner.scrollHeight-main.clientHeight);st.hMax=Math.min(st.D,st.R);
 }
 function render(){
+  if(st.s>4){var nd=document.querySelector(".tile.no-depth");if(nd&&!nd.classList.contains("on"))nd.classList.add("on")}
   st.hd=st.h;
   var hh=(st.hx-st.hd).toFixed(2);
   if(hh!==st.ch){st.ch=hh;head.style.height=hh+"px"}
