@@ -30,10 +30,13 @@
       ]
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/og-image.jpg",
-      "destination": "/api/og"
+      "src": "/og-image.jpg",
+      "dest": "/api/og"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
