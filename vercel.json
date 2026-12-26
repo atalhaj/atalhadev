@@ -29,5 +29,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/opengraph-image.png",
+      "destination": "/api/og"
+    }
   ]
 }
