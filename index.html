@@ -300,7 +300,7 @@ function scrollPos(){return (typeof st!=="undefined"&&st&&st.on)?st.s:main.scrol
 function prepReveal(pane){
   revPane=pane;revCache=[];
   var mr=main.getBoundingClientRect(),pos=scrollPos();
-  pane.querySelectorAll(".tile,.ph").forEach(function(el){
+  pane.querySelectorAll(".tile:not(.no-depth),.ph").forEach(function(el){
     var r=el.getBoundingClientRect();
     revCache.push({el:el,img:el.querySelector("img"),fx:el.classList.contains("ph")||el.classList.contains("im"),top:r.top-mr.top+pos,h:r.height,last:""});
   });
